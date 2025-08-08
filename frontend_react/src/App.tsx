@@ -54,6 +54,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
+import { io } from "socket.io-client";
 import { format, isToday, isYesterday, differenceInCalendarDays } from 'date-fns';
 import './App.css';
 
@@ -84,6 +85,7 @@ function App() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isMobileView, setIsMobileView] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const [newMessage, setNewMessage] = useState("");
 
   // Fetch conversations on load
   useEffect(() => {
@@ -103,6 +105,26 @@ function App() {
       messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages]);
+
+  useEffect(() => {
+    socket.on("connect", () => {
+      console.log("Connected to socket:", socket.id);
+    });
+
+    socket.on("new_message", (message) => {
+      console.log("New message received:", message);
+      setMessages((prev) => [...prev, message]);
+    });
+
+    return () => {
+      socket.off("new_message");
+    };
+  }, []);
+
+  const socket = io(API_BASE_URL, {
+    transports: ["websocket", "polling"],
+    withCredentials: true
+  });
 
   // Helper to format date label
   const formatDateLabel = (timestamp: number) => {
@@ -147,6 +169,10 @@ function App() {
       // Fetch messages for the selected chat
       const res = await axios.get<ChatMessage[]>(`${API_BASE_URL}/conversations/${chat.id}`);
       setMessages(res.data);
+
+      // Join chat room for socket
+      socket.emit("join_room", { room: chat.id });
+
       // If mobile, switch to chat view
       if (window.innerWidth <= 768) {
         setIsMobileView(true);
@@ -156,6 +182,29 @@ function App() {
       setSelectedChat(chat);
     } catch (error) {
       console.error("Error fetching chat messages:", error);
+    }
+  };
+
+  const sendMessage = async () => {
+    if (!newMessage.trim() || !selectedChat) return;
+
+    try {
+      await axios.post(`${API_BASE_URL}/conversations/${selectedChat.id}/send`, {
+        message_length: messages.length,
+        text: newMessage
+      });
+      
+      setNewMessage("");
+      // refresh messages after sending
+      openChat(selectedChat);
+    } catch (err) {
+      console.error("Error sending message:", err);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      sendMessage();
     }
   };
 
@@ -248,8 +297,11 @@ function App() {
                 type="text"
                 placeholder="Type a message"
                 className="message-input"
+                value={newMessage}
+                onChange={(e) => setNewMessage(e.target.value)}
+                onKeyDown={handleKeyDown}
               />
-              <button className="send-btn">➤</button>
+              <button className="send-btn" onClick={sendMessage}>➤</button>
             </div>
           </>
         ) : (
