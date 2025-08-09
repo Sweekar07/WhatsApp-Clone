@@ -1,387 +1,578 @@
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+:root {
+--bg-app: #111b21;
+--bg-panel: #202c33;
+--bg-panel-dark: #0b141a;
+--bg-hover: #2a3942;
+--accent: #00a884;
+--text: #e9edef;
+--text-muted: #8696a0;
+--border: #3b4a54;
+--bubble-in: #202c33;
+--bubble-out: #005c4b;
+--date-pill: rgba(17, 27, 33, 0.8);
+--shadow: 0 1px rgba(0,0,0,0.06), 0 2px rgba(0,0,0,0.04);
+--radius: 8px;
+--radius-bubble: 8px;
+--sidebar-width: 30%;
+--sidebar-min: 320px;
+}
+
+html, body, #root {
+height: 100%;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background-color: #111b21;
-  color: #e9edef;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+background-color: var(--bg-app);
+color: var(--text);
+overscroll-behavior: none;
 }
 
 .whatsapp-container {
-  height: 100vh;
-  display: flex;
-  background-color: #111b21;
+display: grid;
+grid-template-columns: 54px minmax(260px, var(--sidebar-min)) 1fr; /* rail | sidebar | chat */
+height: 100vh;
+background-color: var(--bg-app);
+overflow: hidden;
 }
 
 /* Sidebar */
 .sidebar {
-  width: 30%;
-  min-width: 320px;
-  background-color: #111b21;
-  border-right: 1px solid #3b4a54;
-  display: flex;
-  flex-direction: column;
+width: var(--sidebar-width);
+min-width: var(--sidebar-min);
+background-color: var(--bg-app);
+border-right: 1px solid var(--border);
+display: flex;
+flex-direction: column;
 }
 
 .sidebar.hidden {
-  display: none;
+display: none;
 }
 
 .sidebar-header {
-  padding: 20px;
-  background-color: #202c33;
-  border-bottom: 1px solid #3b4a54;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+padding: 14px 20px;
+background-color: var(--bg-panel);
+border-bottom: 1px solid var(--border);
+display: flex;
+justify-content: space-between;
+align-items: center;
+position: sticky;
+top: 0;
+z-index: 2;
 }
 
 .sidebar-header h2 {
-  color: #e9edef;
-  font-size: 19px;
-  font-weight: 500;
+color: var(--text);
+font-size: 19px;
+font-weight: 500;
+letter-spacing: 0.1px;
 }
 
 .load-btn {
-  background-color: #00a884;
-  color: white;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 12px;
+background-color: var(--accent);
+color: white;
+border: none;
+padding: 7px 12px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 12px;
+line-height: 1;
+box-shadow: var(--shadow);
 }
 
 .load-btn:hover {
-  background-color: #17a673;
+background-color: #17a673;
 }
 
 .conversations-list {
-  flex: 1;
-  overflow-y: auto;
+flex: 1;
+overflow-y: auto;
+scrollbar-width: thin;
+scrollbar-color: var(--border) transparent;
+}
+
+.conversations-list::-webkit-scrollbar {
+width: 6px;
+}
+.conversations-list::-webkit-scrollbar-thumb {
+background: var(--border);
+border-radius: 4px;
 }
 
 .conversation-item {
-  display: flex;
-  align-items: center;
-  padding: 12px 20px;
-  cursor: pointer;
-  border-bottom: 1px solid #2a3942;
-  transition: background-color 0.2s;
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 10px 16px;
+cursor: pointer;
+border-bottom: 1px solid rgba(58, 72, 84, 0.25);
+transition: background-color 0.2s ease;
 }
 
 .conversation-item:hover,
 .conversation-item.active {
-  background-color: #2a3942;
+background-color: var(--bg-hover);
 }
 
 .contact-avatar {
-  width: 49px;
-  height: 49px;
-  border-radius: 50%;
-  background-color: #00a884;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 16px;
-  font-weight: 500;
-  margin-right: 15px;
-  flex-shrink: 0;
+width: 48px;
+height: 48px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--accent), #02c39a);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-size: 16px;
+font-weight: 600;
+flex-shrink: 0;
+user-select: none;
 }
 
 .contact-info {
-  flex: 1;
-  min-width: 0;
+flex: 1;
+min-width: 0;
 }
 
 .contact-name {
-  color: #e9edef;
-  font-size: 17px;
-  font-weight: 400;
-  margin-bottom: 2px;
+color: var(--text);
+font-size: 16px;
+font-weight: 500;
+margin-bottom: 2px;
 }
 
 .last-message {
-  color: #8696a0;
-  font-size: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+color: var(--text-muted);
+font-size: 13px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
 }
 
 /* Chat Area */
 .chat-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  background-color: #0b141a;
+flex: 1;
+display: flex;
+flex-direction: column;
+background-color: var(--bg-panel-dark);
+position: relative;
+min-width: 0;
 }
 
 .no-chat {
-  background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800"><defs><pattern id="whatsapp-bg" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1.5" fill="%23ffffff" fill-opacity="0.04"/></pattern></defs><rect width="100%" height="100%" fill="%23111b21"/><rect width="100%" height="100%" fill="url(%23whatsapp-bg)"/></svg>');
-  background-size: cover;
-  background-position: center;
+background-image:
+linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800"><defs><pattern id="whatsapp-bg" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1.5" fill="%23ffffff" fill-opacity="0.04"/></pattern></defs><rect width="100%" height="100%" fill="%230b141a"/><rect width="100%" height="100%" fill="url(%23whatsapp-bg)"/></svg>');
+background-size: cover;
+background-position: center;
 }
 
 .no-chat-selected {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #8696a0;
+flex: 1;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+color: var(--text-muted);
+padding: 24px;
 }
 
 .no-chat-selected h3 {
-  font-size: 32px;
-  font-weight: 300;
-  color: #41525d;
-  margin-top: 40px;
+font-size: 28px;
+font-weight: 300;
+color: #41525d;
 }
 
 .chat-header {
-  background-color: #202c33;
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid #3b4a54;
+background-color: var(--bg-panel);
+padding: 10px 16px;
+display: flex;
+align-items: center;
+gap: 12px;
+border-bottom: 1px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 3;
 }
 
 .back-btn {
-  background: none;
-  border: none;
-  color: #8696a0;
-  font-size: 20px;
-  cursor: pointer;
-  margin-right: 10px;
-  padding: 5px;
+background: none;
+border: none;
+color: var(--text-muted);
+font-size: 22px;
+cursor: pointer;
+margin-right: 4px;
+padding: 6px;
+border-radius: 50%;
+}
+
+.back-btn:active {
+background: rgba(134, 150, 160, 0.12);
 }
 
 .contact-details {
-  display: flex;
-  flex-direction: column;
+display: flex;
+flex-direction: column;
+gap: 2px;
+min-width: 0;
 }
 
 .contact-details .contact-name {
-  font-size: 16px;
-  color: #e9edef;
+font-size: 16px;
+color: var(--text);
+font-weight: 500;
 }
 
 .contact-number {
-  font-size: 13px;
-  color: #8696a0;
+font-size: 12px;
+color: var(--text-muted);
 }
 
 /* Messages */
 .messages-container {
-  flex: 1;
-  padding: 20px;
-  overflow-y: auto;
-  background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800"><defs><pattern id="whatsapp-bg" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1.5" fill="%23ffffff" fill-opacity="0.04"/></pattern></defs><rect width="100%" height="100%" fill="%230b141a"/><rect width="100%" height="100%" fill="url(%23whatsapp-bg)"/></svg>');
+flex: 1;
+padding: 18px 24px 12px;
+overflow-y: auto;
+background-image:
+linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800"><defs><pattern id="whatsapp-bg" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1.5" fill="%23ffffff" fill-opacity="0.04"/></pattern></defs><rect width="100%" height="100%" fill="%230b141a"/><rect width="100%" height="100%" fill="url(%23whatsapp-bg)"/></svg>');
+scrollbar-width: thin;
+scrollbar-color: var(--border) transparent;
+position: relative;
 }
 
-.loading {
-  text-align: center;
-  color: #8696a0;
-  padding: 50px;
+.messages-container::-webkit-scrollbar {
+width: 6px;
+}
+.messages-container::-webkit-scrollbar-thumb {
+background: var(--border);
+border-radius: 4px;
+}
+
+.date-separator {
+display: block;
+margin: 10px auto 16px;
+padding: 6px 12px;
+background: var(--date-pill);
+color: var(--text-muted);
+font-size: 12px;
+border-radius: 999px;
+position: sticky;
+top: 6px;
+z-index: 1;
+text-align: center;
+z-index: 1;
+width: fit-content;
 }
 
 .message {
-  display: flex;
-  margin-bottom: 12px;
-  max-width: 65%;
-  word-wrap: break-word;
-  width: fit-content;
+display: flex;
+margin: 4px 0 10px;
+max-width: min(65%, 720px);
+word-wrap: break-word;
+width: fit-content;
 }
 
 .message.outgoing {
-  margin-left: auto;
+margin-left: auto;
 }
 
 .message.incoming {
-  margin-right: auto;
+margin-right: auto;
 }
 
 .message-content {
-  background-color: #005c4b;
-  padding: 6px 7px 8px 9px;
-  border-radius: 7.5px;
-  position: relative;
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 6px;
-  flex-wrap: wrap;
+background-color: var(--bubble-out);
+padding: 7px 8px 7px 9px;
+border-radius: var(--radius-bubble);
+border-top-left-radius: 0;
+position: relative;
+display: inline-flex;
+align-items: flex-end;
+gap: 6px;
+flex-wrap: wrap;
+box-shadow: var(--shadow);
 }
 
 .message.incoming .message-content {
-  background-color: #202c33;
-  color: #e9edef;
+background-color: var(--bubble-in);
+color: var(--text);
+border-top-left-radius: var(--radius-bubble);
+border-top-right-radius: 0;
 }
 
 .message.outgoing .message-content {
-  background-color: #005c4b;
-  color: #e9edef;
-}
-
-.message-info {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-top: 2px;
-  margin-right: 4px;
-  gap: 3px;
+background-color: var(--bubble-out);
+color: var(--text);
 }
 
 .message-time {
-  color: #8696a0;
-  font-size: 11px;
-  font-weight: 400;
-  display: inline-flex;
-  justify-content: flex-end;
-  gap: 3px;
+color: var(--text-muted);
+font-size: 11px;
+font-weight: 400;
+display: inline-flex;
+justify-content: flex-end;
+gap: 4px;
+line-height: 1;
 }
 
 .message-text {
-  display: block;
-  white-space: pre-wrap;
-  max-width: 100%;
-  word-wrap: break-word;
+display: block;
+white-space: pre-wrap;
+max-width: 100%;
+word-wrap: break-word;
 }
 
 .message-status {
-  font-size: 11px;
-  color: #8696a0;
+font-size: 11px;
+color: var(--text-muted);
 }
-
 .message-status.read {
-  color: #53bdeb;
+color: #53bdeb;
 }
-
 .message-status.delivered {
-  color: #8696a0;
+color: var(--text-muted);
 }
 
 /* Message Input */
 .message-input-container {
-  background-color: #202c33;
-  padding: 5px 20px 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+background-color: var(--bg-panel);
+padding: 10px 14px;
+display: flex;
+align-items: center;
+gap: 10px;
+border-top: 1px solid var(--border);
+position: sticky;
+bottom: 0;
+z-index: 3;
 }
 
 .message-input {
-  flex: 1;
-  background-color: #2a3942;
-  border: none;
-  border-radius: 21px;
-  padding: 9px 12px 11px;
-  color: #e9edef;
-  font-size: 15px;
-  outline: none;
-  font-family: inherit;
+flex: 1;
+background-color: #2a3942;
+border: none;
+border-radius: 21px;
+padding: 11px 14px 12px;
+color: var(--text);
+font-size: 15px;
+outline: none;
+font-family: inherit;
 }
 
 .message-input::placeholder {
-  color: #8696a0;
+color: var(--text-muted);
 }
 
 .send-btn {
-  background-color: #00a884;
-  border: none;
-  border-radius: 50%;
-  width: 45px;
-  height: 45px;
-  color: white;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  transition: background-color 0.2s;
+background-color: var(--accent);
+border: none;
+border-radius: 50%;
+width: 44px;
+height: 44px;
+color: white;
+cursor: pointer;
+font-size: 16px;
+font-weight: 600;
+transition: transform 0.12s ease, background-color 0.2s ease;
+display: grid;
+place-items: center;
+box-shadow: var(--shadow);
 }
 
 .send-btn:hover {
-  background-color: #17a673;
+background-color: #17a673;
+}
+.send-btn:active {
+transform: scale(0.98);
+}
+.send-btn:disabled {
+opacity: 0.6;
+cursor: not-allowed;
 }
 
 /* Mobile Responsive */
+@media (max-width: 1024px) {
+    .sidebar {
+    width: 34%;
+    min-width: 300px;
+    }
+    .message {
+    max-width: 70%;
+    }
+}
+
+@media (max-width: 880px) {
+    .sidebar {
+    width: 38%;
+    min-width: 280px;
+    }
+}
+
 @media (max-width: 768px) {
-  .whatsapp-container {
-    flex-direction: column;
-  }
-  
-  .sidebar {
+    .whatsapp-container {
+    grid-template-columns: 54px 1fr; /* rail | main panel (sidebar) */
+    }
+
+    /* Sidebar takes the main space on mobile */
+    .sidebar {
+    grid-column: 2 / 3;
     width: 100%;
     min-width: unset;
-  }
-  
-  .chat-area {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    height: 100vh;
+    position: relative;
+    z-index: 2;
+    }
+
+    /* Chat overlay - hidden by default on mobile */
+    .chat-area {
+    position: fixed;
+    inset: 0 0 0 54px; /* leave rail visible */
     z-index: 10;
-  }
-  
-  .no-chat-selected h3 {
+    display: none; /* hidden by default */
+    background-color: var(--bg-panel-dark);
+    }
+
+    /* Fix empty state positioning on mobile */
+    .no-chat-selected {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 24px;
+    }
+
+    .no-chat-selected h3 {
     font-size: 20px;
     padding: 0 20px;
-  }
-  
-  .message {
-    max-width: 80%;
-  }
-  
-  .message-input-container {
-    padding: 10px;
-  }
-  
-  .contact-avatar {
-    width: 40px;
-    height: 40px;
+    }
+
+    .message {
+    max-width: 82%;
+    }
+
+    .contact-avatar {
+    width: 42px;
+    height: 42px;
     font-size: 14px;
-  }
-  
-  .chat-header .contact-avatar {
+    }
+
+    .chat-header .contact-avatar {
     width: 40px;
     height: 40px;
-  }
+    }
+
+    /* When chat is open on mobile, show the overlay; sidebar below disappears via your existing hidden class */
+    .chat-open-mobile .chat-area {
+    display: flex;
+    }
+
+    /* Sidebar hidden when chat is open on mobile */
+    .sidebar.hidden {
+    display: none;
+    }
 }
 
 @media (max-width: 480px) {
-  .sidebar-header {
-    padding: 15px;
-  }
-  
-  .conversation-item {
-    padding: 8px 15px;
-  }
-  
-  .chat-header {
-    padding: 8px 15px;
-  }
-  
-  .messages-container {
-    padding: 15px;
-  }
-  
-  .message {
-    max-width: 85%;
-  }
-  
-  .message-content {
-    font-size: 13px;
-    padding: 5px 6px 6px 8px;
-  }
+    .sidebar-header {
+    padding: 12px 14px;
+    }
 
-  .date-separator {
+    .conversation-item {
+    padding: 9px 14px;
+    }
+
+    .chat-header {
+    padding: 8px 12px;
+    }
+
+    .messages-container {
+    padding: 14px 12px 10px;
+    }
+
+    .message {
+    max-width: 86%;
+    }
+
+    .message-content {
+    font-size: 13px;
+    padding: 6px 7px 6px 8px;
+    }
+
+    .date-separator {
     text-align: center;
-    margin: 15px 0;
+    margin: 10px auto 14px;
     font-size: 12px;
-    color: #8696a0;
-  }
+    color: var(--text-muted);
+    }
 }
+
+/* Safe-area insets for notches */
+@supports (padding: max(0px)) {
+.message-input-container {
+padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+}
+
+.sidebar-collapsed {
+grid-template-columns: 54px 90px 1fr; 
+}
+.sidebar-collapsed .sidebar {
+width: 90px;
+min-width: 90px;
+overflow: hidden;
+}
+.sidebar-collapsed .sidebar-header,
+.sidebar-collapsed .conversation-item .contact-info,
+.sidebar-collapsed .conversation-item .message-time,
+.sidebar-collapsed .load-btn {
+display: none;
+}
+.sidebar-collapsed .conversation-item {
+justify-content: center;
+padding: 10px 0;
+gap: 0;
+}
+.sidebar-collapsed .conversation-item .contact-avatar {
+margin-right: 0;
+}
+
+.left-rail {
+width: 54px;
+min-width: 54px;
+background: #1f2c33;
+border-right: 1px solid var(--border);
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 8px 6px;
+gap: 8px;
+z-index: 11;
+position: relative;
+}
+
+.rail-btn {
+width: 40px;
+height: 40px;
+border-radius: 12px;
+background: transparent;
+color: var(--text);
+border: none;
+cursor: pointer;
+font-size: 18px;
+display: grid;
+place-items: center;
+}
+
+.rail-btn:hover {
+background: var(--bg-hover);
+}
+
