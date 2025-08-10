@@ -1,7 +1,7 @@
 import axios from "axios";
 import type { Conversation, ChatMessage } from "./types";
 
-const API_BASE_URL = import.meta.env.REACT_APP_API_URL || "http://localhost:8000";
+const API_BASE_URL = import.meta.env.REACT_APP_API_URL || "https://whatsapp-backend-latest-kryq.onrender.com";
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
